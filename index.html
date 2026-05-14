@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vivid Pixels | Mini Events Price Calculator</title>
+    <meta
+      name="description"
+      content="Mini events and portrait session price calculator for Vivid Pixels."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <a class="brand" href="#calculator" aria-label="Vivid Pixels calculator">
+        <img src="assets/vivid-pixels-logo.png" alt="Vivid Pixels" />
+      </a>
+      <div>
+        <p>Mini Events Quote Calculator</p>
+        <span>Estimate only. Final confirmation is done on WhatsApp.</span>
+      </div>
+    </header>
+
+    <main class="calculator-shell" id="calculator">
+      <section class="intro-panel" aria-labelledby="calculator-title">
+        <p class="eyebrow">Quote builder</p>
+        <h1 id="calculator-title">Build a clear estimate for mini events or portraits.</h1>
+        <p>
+          Select the booking type first. Party-style events are priced around a 6-hour
+          timeline, while portrait sessions are priced around a 3-hour session with
+          outfit and location changes.
+        </p>
+      </section>
+
+      <section class="workspace" aria-label="Price calculator">
+        <form class="calculator-card" id="priceCalculator">
+          <fieldset>
+            <legend>What are you booking?</legend>
+            <div class="segmented booking-type">
+              <label>
+                <input type="radio" name="bookingType" value="party" checked />
+                <span>
+                  <strong>Party / Mini Event</strong>
+                  <small>6 hours included</small>
+                </span>
+              </label>
+              <label>
+                <input type="radio" name="bookingType" value="portrait" />
+                <span>
+                  <strong>Portrait Session</strong>
+                  <small>3 hours included</small>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="type-panel" data-panel="party">
+            <label>
+              Event type
+              <select name="partyType">
+                <option value="bridal">Bridal shower</option>
+                <option value="birthday">Birthday party</option>
+                <option value="baby">Baby shower</option>
+                <option value="introduction">Introduction / send-off</option>
+                <option value="corporate">Corporate mini event</option>
+                <option value="private">Private dinner / celebration</option>
+              </select>
+            </label>
+
+            <div class="field-grid">
+              <label>
+                Coverage time
+                <select name="partyHours">
+                  <option value="4">4 hours</option>
+                  <option value="5">5 hours</option>
+                  <option value="6" selected>6 hours</option>
+                  <option value="7">7 hours</option>
+                  <option value="8">8 hours</option>
+                  <option value="9">9 hours</option>
+                  <option value="10">10 hours</option>
+                </select>
+              </label>
+              <label>
+                Locations
+                <input name="partyLocations" type="number" min="1" max="5" value="1" />
+              </label>
+            </div>
+          </div>
+
+          <div class="type-panel is-hidden" data-panel="portrait">
+            <label>
+              Portrait type
+              <select name="portraitType">
+                <option value="personal">Personal portraits</option>
+                <option value="graduation">Graduation portraits</option>
+                <option value="birthdayPortrait">Birthday portraits</option>
+                <option value="maternity">Maternity portraits</option>
+                <option value="family">Family portraits</option>
+                <option value="brand">Business / brand portraits</option>
+              </select>
+            </label>
+
+            <div class="field-grid">
+              <label>
+                Session time
+                <select name="portraitHours">
+                  <option value="1">1 hour</option>
+                  <option value="2">2 hours</option>
+                  <option value="3" selected>3 hours</option>
+                  <option value="4">4 hours</option>
+                  <option value="5">5 hours</option>
+                  <option value="6">6 hours</option>
+                </select>
+              </label>
+              <label>
+                People
+                <input name="people" type="number" min="1" max="30" value="1" />
+              </label>
+              <label>
+                Outfits
+                <input name="outfits" type="number" min="1" max="10" value="2" />
+              </label>
+              <label>
+                Locations
+                <input name="portraitLocations" type="number" min="1" max="5" value="1" />
+              </label>
+            </div>
+          </div>
+
+          <section class="included-note" aria-label="Standard delivery">
+            <h2>Standard delivery included</h2>
+            <p>Photography coverage with one-month access to an online gallery link. Extras can be added below.</p>
+          </section>
+
+          <fieldset>
+            <legend>Extras</legend>
+            <div class="field-grid">
+              <label>
+                Photobook
+                <select name="photobook">
+                  <option value="none">No photobook</option>
+                  <option value="a4">A4 photobook</option>
+                  <option value="a3">A3 photobook</option>
+                  <option value="magazine50">Magazine-style 50-page photobook</option>
+                </select>
+              </label>
+              <label>
+                Photo frame or canvas
+                <select name="wallPhoto">
+                  <option value="none">No frame or canvas</option>
+                  <option value="a4">A4 photo frame</option>
+                  <option value="a3">A3 photo frame</option>
+                  <option value="a2">A2 canvas</option>
+                </select>
+              </label>
+            </div>
+            <label class="toggle-row">
+              <input type="checkbox" name="flashDrive" />
+              <span>Flash drive copy of selected edited images</span>
+              <strong>+ TZS 60,000</strong>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Video and delivery speed</legend>
+            <div class="segmented">
+              <label>
+                <input type="radio" name="video" value="none" checked />
+                <span>No video</span>
+              </label>
+              <label>
+                <input type="radio" name="video" value="reel" />
+                <span>Short reel</span>
+              </label>
+              <label>
+                <input type="radio" name="video" value="highlight" />
+                <span>Highlight video</span>
+              </label>
+            </div>
+            <label class="toggle-row">
+              <input type="checkbox" name="express" />
+              <span>Express 24hr highlights</span>
+              <strong>+ TZS 120,000</strong>
+            </label>
+          </fieldset>
+
+          <label>
+            Event or session date
+            <input id="eventDate" name="eventDate" type="date" />
+          </label>
+        </form>
+
+        <aside class="price-card" aria-live="polite">
+          <p class="eyebrow">Estimated total</p>
+          <div class="total" id="totalPrice">TZS 0</div>
+          <div class="summary-tags" id="summaryTags"></div>
+          <div class="included-list" id="priceBreakdown" aria-label="What is included"></div>
+
+          <div class="disclaimer">
+            <h2>Disclaimer</h2>
+            <p>
+              This calculator gives an estimate only. Final pricing can change after
+              confirming date availability, travel distance, venue access, event flow,
+              special setup needs, print availability, and delivery expectations.
+            </p>
+          </div>
+
+          <a class="button primary full" id="whatsappLink" href="#" target="_blank" rel="noopener noreferrer">
+            Send Estimate on WhatsApp
+          </a>
+        </aside>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
